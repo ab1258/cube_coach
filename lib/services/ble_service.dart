@@ -1,21 +1,16 @@
-import 'package:flutter_blue_plus/flutter_blue_plus.dart';
+import 'package:flutter/foundation.dart';
+
 class BleService extends ChangeNotifier {
-  BluetoothDevice? dev;
   bool connected = false;
-  Future<void> scanAndConnect() async {
-    await FlutterBluePlus.startScan(timeout: Duration(seconds: 5));
-    FlutterBluePlus.scanResults.listen((r) async {
-      for (var x in r) {
-        if (x.device.platformName.contains('Watch') || x.device.platformName.contains('Xiaomi')) {
-          await FlutterBluePlus.stopScan();
-          dev = x.device;
-          await dev!.connect();
-          connected = true;
-          notifyListeners();
-          return;
-        }
-      }
-    });
+  // TODO: 后续接入 flutter_blue_plus 实现真机蓝牙连接
+  void connect() {
+    // 占位实现，不打断构建
+    connected = false;
+    notifyListeners();
   }
-  void disconnect() { dev?.disconnect(); connected = false; notifyListeners(); }
+
+  void disconnect() {
+    connected = false;
+    notifyListeners();
+  }
 }
